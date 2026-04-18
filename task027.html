@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Filter + Movie Cards</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background: linear-gradient(135deg, red,white,black);
+    color: goldenrod;
+    text-align: center;
+    padding: 20px;
+  }
+
+  input {
+    padding: 10px;
+    width: 250px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: none;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    padding: 8px;
+    background: black;
+    margin: 5px auto;
+    width: 200px;
+    border-radius: 5px;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .card {
+    background: rgb(166, 8, 8);
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    width: 150px;
+  }
+
+  .card img {
+    width: 100%;
+    border-radius: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Filter Names</h2>
+
+<input type="text" placeholder="Type to search..." oninput="filterNames()">
+
+<ul id="nameList"></ul>
+
+
+<h2>Movie Cards</h2>
+
+<div class="cards" id="movieContainer"></div>
+
+<script>
+  // ----------- NAME FILTER PART -----------
+
+  let names = ["Vijay", "Ajith", "Surya", "Karthi", "Dhanush", "Rajini"];
+
+  function displayNames(list) {
+    let ul = document.getElementById("nameList");
+    ul.innerHTML = "";
+
+    list.forEach(function(name) {
+      let li = document.createElement("li");
+      li.textContent = name;
+      ul.appendChild(li);
+    });
+  }
+
+  function filterNames() {
+    let input = document.querySelector("input").value.toLowerCase();
+
+    let filtered = names.filter(function(name) {
+      return name.toLowerCase().includes(input);
+    });
+
+    displayNames(filtered);
+  }
+
+  // show all names initially
+  displayNames(names);
+
+
+  // ----------- MOVIE CARD PART -----------
+
+  let movies = [
+    { name: "Leo", img: "leo.jpg" },
+    { name: "Jailer", img: "jailer.jpg" },
+    { name: "Vikram", img: "vikram.jpg" },
+    { name: "Master", img: "master.jpg" }
+  ];
+
+  function displayMovies() {
+    let container = document.getElementById("movieContainer");
+
+    movies.forEach(function(movie) {
+      let card = document.createElement("div");
+      card.className = "card";
+
+      card.innerHTML = `
+        <img src="${movie.img}">
+        <h4>${movie.name}</h4>
+      `;
+
+      container.appendChild(card);
+    });
+  }
+
+  displayMovies();
+
+</script>
+
+</body>
+</html>
